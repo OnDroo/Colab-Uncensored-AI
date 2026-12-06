@@ -14,7 +14,7 @@ Runs **`Qwen4-35B-A3B-Uncensored:Q8_0`** (256K context, Flash Attention, Q8 KV c
 1. Open the notebook in Colab:
    - Click the **Open In Colab** badge above (or go to [colab.research.google.com](https://colab.research.google.com) → **GitHub** tab → enable **Include private repos** → select `OnDroo/Colab-Uncensored-AI` → `qwen4_colab_ollama.ipynb`).
 2. Verify **Runtime → Change runtime type → G4 GPU** (or **A100**).
-3. Press **`Ctrl+F9`** (**Runtime → Run all**) — Cells 1–3 will detect the GPU, start Ollama, pull the 59.4 GB `Q8_0` model (~3–5 min), and connect your authenticated Cloudflare Tunnel automatically. *(Cell 4 is commented out so Run all won't shut down the runtime.)*
+3. Press **`Ctrl+F9`** (**Runtime → Run all**) — Cells 1–4 will detect the GPU, start Ollama, pull the 59.4 GB `Q8_0` model (~3–5 min), connect your authenticated Cloudflare Tunnel, and start the **Keep-alive & Auto-Idle Shutdown** loop (keeps Colab Pro+ running even if you close the tab, and automatically calls `runtime.unassign()` after **30 minutes** of no API requests — configurable via `IDLE_SHUTDOWN_MINUTES`).
 4. Connect from your terminal with **Claude Code**:
    ```bash
    ANTHROPIC_BASE_URL="https://<your-domain>" \
@@ -22,4 +22,4 @@ Runs **`Qwen4-35B-A3B-Uncensored:Q8_0`** (256K context, Flash Attention, Q8 KV c
    ANTHROPIC_API_KEY="" \
    claude --model "hf.co/OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF:Q8_0" --permission-mode acceptEdits
    ```
-5. When finished, uncomment and run **Cell 4** (`runtime.unassign()`) or click **Runtime → Disconnect and delete runtime** to stop burning Compute Units.
+5. When finished, either let **Cell 4** auto-shut down after 30 minutes of inactivity, or stop Cell 4 and run **Cell 5** (`runtime.unassign()`) / **Runtime → Disconnect and delete runtime** immediately.
